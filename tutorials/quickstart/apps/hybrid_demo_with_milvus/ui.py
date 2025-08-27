@@ -7,6 +7,9 @@ from pymilvus import (
     WeightedRanker,
     connections,
 )
+import os
+os.environ['HF_ENDPOINT'] = 'https://hf-mirror.com'
+
 
 # Logo
 st.image("./pics/Milvus_Logo_Official.png", width=200)
@@ -14,7 +17,7 @@ st.image("./pics/Milvus_Logo_Official.png", width=200)
 
 @cache_resource
 def get_model():
-    ef = BGEM3EmbeddingFunction(use_fp16=False, device="cpu")
+    ef = BGEM3EmbeddingFunction(use_fp16=False, device="mps")
     return ef
 
 

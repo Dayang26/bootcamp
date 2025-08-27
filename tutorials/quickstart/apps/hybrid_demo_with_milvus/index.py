@@ -29,6 +29,9 @@ use_reranker = True
 import random
 import numpy as np
 import pandas as pd
+import os
+os.environ['HF_ENDPOINT'] = 'https://hf-mirror.com'
+
 
 from pymilvus import (
     FieldSchema,
@@ -76,7 +79,7 @@ ef = random_embedding
 # simply run "pip install pymilvus[model]".
 from pymilvus.model.hybrid import BGEM3EmbeddingFunction
 
-ef = BGEM3EmbeddingFunction(use_fp16=False, device="cuda")
+ef = BGEM3EmbeddingFunction(use_fp16=False, device="mps")
 dense_dim = ef.dim["dense"]
 
 docs_embeddings = ef(docs)
